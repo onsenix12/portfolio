@@ -220,15 +220,32 @@
     .job ul { margin-top: 12px; padding-left: 18px; color: var(--ink-2); display: grid; gap: 6px; }
     .job.now .card { background: linear-gradient(145deg, rgba(255,255,255,.78), rgba(255,255,255,.5)); }
 
+    /* ---------- Sites worked on ---------- */
+    .job .sub { margin-top: 20px; font-size: 16px; font-weight: 650; letter-spacing: -.01em; }
+    .job .sub + ul { margin-top: 8px; }
+    .sites { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 12px; margin-top: 16px; }
+    .site { display: block; border-radius: 16px; padding: 5px; color: var(--ink); }
+    .site:hover { text-decoration: none; --spec: .95; }
+    .site img { width: 100%; height: auto; aspect-ratio: 16 / 10; object-fit: cover; object-position: top center; border-radius: 11px; background: #fff; }
+    .site .lbl { display: block; padding: 9px 7px 5px; font-size: 14px; font-weight: 600; line-height: 1.3; }
+    .site .lbl small { display: block; margin-top: 1px; font-size: 12.5px; font-weight: 400; color: var(--ink-3); }
+    .site.text-only { max-width: 260px; }
+    .site.text-only .lbl { padding: 10px 12px; }
+
     /* ---------- Writing ---------- */
-    .list { border-radius: var(--radius-xl); overflow: hidden; }
-    .row { display: grid; grid-template-columns: 200px minmax(0, 1fr) auto; gap: 24px; align-items: baseline; padding: 22px 30px; color: var(--ink); }
-    .row + .row { border-top: 1px solid var(--line); }
-    a.row:hover { text-decoration: none; background: rgba(255,255,255,.45); }
-    .row .src { font-size: 14px; color: var(--ink-3); font-weight: 500; }
-    .row .ttl { font-size: 18px; font-weight: 600; letter-spacing: -.01em; line-height: 1.35; }
-    .row .ttl small { display: block; margin-top: 4px; font-size: 15px; font-weight: 400; color: var(--ink-2); letter-spacing: 0; }
-    .row .when { font-size: 14px; color: var(--ink-3); white-space: nowrap; }
+    .press { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 16px; }
+    .pc { grid-column: span 2; display: flex; flex-direction: column; border-radius: var(--radius-l); padding: 6px; color: var(--ink); }
+    .pc.w4 { grid-column: span 4; }
+    .pc.w3 { grid-column: span 3; }
+    a.pc:hover { text-decoration: none; --spec: .95; }
+    .pc img { width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: cover; object-position: top center; border-radius: 18px; background: #fff; }
+    .pc.w4 img, .pc.w2:nth-child(2) img { aspect-ratio: auto; height: 260px; }
+    .pc .b { display: flex; flex-direction: column; gap: 6px; flex: 1; padding: 16px 18px 18px; }
+    .pc .src { font-size: 13px; font-weight: 500; color: var(--ink-3); }
+    .pc h3 { font-size: 19px; line-height: 1.3; letter-spacing: -.012em; }
+    .pc.w4 h3 { font-size: 24px; letter-spacing: -.02em; }
+    .pc p { font-size: 15px; color: var(--ink-2); }
+    .pc .when { margin-top: auto; padding-top: 6px; font-size: 13px; color: var(--ink-3); }
 
     /* ---------- Education & community ---------- */
     .two { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -273,6 +290,9 @@
       .project, .project.flip { grid-template-columns: 1fr; gap: 20px; }
       .project.flip .info { order: 0; }
       .contact-card { grid-template-columns: 1fr; }
+      .press { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .pc, .pc.w3 { grid-column: span 1; }
+      .pc.w4 { grid-column: span 2; }
     }
     @media (max-width: 720px) {
       body { font-size: 16px; }
@@ -296,7 +316,10 @@
       .job { grid-template-columns: 1fr; }
       .job time { text-align: left; padding: 0 0 8px 28px; }
       .job .dot { left: -27px; top: -22px; }
-      .row { grid-template-columns: 1fr; gap: 4px; padding: 20px 22px; }
+      .press { grid-template-columns: 1fr; }
+      .pc, .pc.w3, .pc.w4 { grid-column: auto; }
+      .pc.w4 img, .pc.w2:nth-child(2) img { height: auto; aspect-ratio: 16 / 9; }
+      .sites { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .two, .more { grid-template-columns: 1fr; }
       .panel { padding: 28px 24px; }
     }
@@ -530,7 +553,7 @@
       <div class="wrap">
         <div class="section-head">
           <h2>Where I've worked</h2>
-          <p>Nine years across agencies and in-house teams, launching and localizing for Japan and the rest of APAC. Five of them working in the Japan market.</p>
+          <p>Nine years across agencies and in-house teams, launching and localizing for Japan and the rest of APAC. Five of them working in the Japan market. The site previews show each site as it looks today.</p>
         </div>
         <ol class="timeline" role="list">
           <li class="job now">
@@ -539,6 +562,7 @@
               <h3>Digital Merchandising Specialist, RPAC <span class="org">Apple</span></h3>
               <p class="where">Singapore</p>
               <ul><li>Digital merchandising for Apple Store Online across apple.com and the Apple Store app.</li></ul>
+              <div class="sites"><a class="site glass text-only" href="https://www.apple.com/sg/shop" target="_blank" rel="noopener"><span class="lbl">Apple Store Online<small>apple.com/sg/shop</small></span></a></div>
             </div>
           </li>
           <li class="job">
@@ -546,11 +570,28 @@
             <div class="card glass"><span class="dot"></span>
               <h3>Senior Project Manager, Launch &amp; Localization <span class="org">Maker Lab, for Google Store APAC</span></h3>
               <p class="where">Singapore</p>
+              <h4 class="sub">Google Store APAC</h4>
               <ul>
-                <li>Turned worldwide launch plans into market-ready Google Store pages for Japan, Australia, India, Singapore and Taiwan.</li>
-                <li>Launched Pixel for Business in Japan, Australia, India and Singapore, including the India e-commerce storefront, and owned APAC localization.</li>
+                <li>Turned worldwide launch plans into market-ready Google Store pages for Japan, Australia, India, Singapore and Taiwan, including carrier and platform offers with LINE and povo.</li>
+                <li>Ran Japan's seasonal campaigns with the local team; Shinseikatsu (New Life) lifted traffic 20–30% year on year.</li>
                 <li>TapTower 2025: replaced a costly gift-with-purchase with a game, for 2.1x sessions year on year and a 47% engagement rate.</li>
               </ul>
+              <div class="sites">
+                <a class="site glass" href="https://store.google.com/jp/" target="_blank" rel="noopener"><img src="assets/img/sites/google-store-jp.webp" loading="lazy" width="800" height="500" alt="Google Store Japan homepage"><span class="lbl">Google Store Japan<small>store.google.com/jp</small></span></a>
+              </div>
+              <h4 class="sub">Pixel for Business, Mar – Nov 2026</h4>
+              <ul>
+                <li>Launched Google's Pixel for Business program in Japan, Australia, India and Singapore, building the product site for each market.</li>
+                <li>Built the Workplace Devices storefronts for India and Singapore, serving employee purchase programs and direct business purchases.</li>
+                <li>Wrote the Japan lead-gen playbook and delivered it with the local team, and adapted the global SOP and pitch for each market.</li>
+                <li>Owned APAC localization and content, the B2B production budget, and forecast and allocation for Pixel ecosystem products.</li>
+              </ul>
+              <div class="sites">
+                <a class="site glass" href="https://pixel.google/jp/business/" target="_blank" rel="noopener"><img src="assets/img/sites/pixel-business-jp.webp" loading="lazy" width="800" height="500" alt="Pixel for Business Japan homepage"><span class="lbl">Pixel for Business Japan<small>pixel.google/jp/business</small></span></a>
+                <a class="site glass" href="https://pixel.google/in/business/" target="_blank" rel="noopener"><img src="assets/img/sites/pixel-business-in.webp" loading="lazy" width="800" height="500" alt="Pixel for Business India homepage"><span class="lbl">Pixel for Business India<small>pixel.google/in/business</small></span></a>
+                <a class="site glass" href="https://www.workplace-devices.in/" target="_blank" rel="noopener"><img src="assets/img/sites/workplace-devices-in.webp" loading="lazy" width="800" height="500" alt="Workplace Devices India homepage"><span class="lbl">Workplace Devices India<small>workplace-devices.in</small></span></a>
+                <a class="site glass" href="https://www.workplace-devices.sg/" target="_blank" rel="noopener"><img src="assets/img/sites/workplace-devices-sg.webp" loading="lazy" width="800" height="500" alt="Workplace Devices Singapore homepage"><span class="lbl">Workplace Devices Singapore<small>workplace-devices.sg</small></span></a>
+              </div>
             </div>
           </li>
           <li class="job">
@@ -574,6 +615,9 @@
                 <li>Managed $1M+ annual budgets for Google Store launches across APAC.</li>
                 <li>Led the Uber Eats Japan social launch, with Instagram reach up 1,475% in week one.</li>
               </ul>
+              <div class="sites">
+                <a class="site glass" href="https://grow.google/intl/ja_jp/" target="_blank" rel="noopener"><img src="assets/img/sites/grow-with-google-jp.webp" loading="lazy" width="800" height="500" alt="Grow with Google Japan homepage"><span class="lbl">Grow with Google Japan<small>grow.google/intl/ja_jp</small></span></a>
+              </div>
             </div>
           </li>
           <li class="job">
@@ -597,42 +641,14 @@
           <h2>Writing and features</h2>
           <p>On building with AI, and what it can and can't do.</p>
         </div>
-        <div class="list glass">
-          <a class="row" href="https://masters.smu.edu.sg/programme/master_of_it_in_business/community-stories/designing_empathy_lessons_building_ai_solution" target="_blank" rel="noopener">
-            <span class="src">SMU MITB feature</span>
-            <span class="ttl">Designing with empathy: lessons on building an AI solution for disability services<small>SMU's story on my capstone with MINDS.</small></span>
-            <span class="when"></span>
-          </a>
-          <div class="row">
-            <span class="src">Conference talk</span>
-            <span class="ttl">IASSIDD European Congress 2026, Munich<small>Research on generative AI-assisted activity planning for adults with intellectual and developmental disabilities, with SMU and MINDS.</small></span>
-            <span class="when">2026</span>
-          </div>
-          <a class="row" href="https://medium.com/@a.gusta.2024/from-changi-airport-to-carbonmax-building-a-world-class-sustainability-tool-in-6-days-de2294b11200" target="_blank" rel="noopener">
-            <span class="src">MITB for All</span>
-            <span class="ttl">From Changi Airport to CarbonMax: building a sustainability tool in six days</span>
-            <span class="when">Jan 2026</span>
-          </a>
-          <a class="row" href="https://medium.com/@a.gusta.2024/what-6-months-of-building-ai-for-minds-taught-me-about-technologys-limits-47aa610148fe" target="_blank" rel="noopener">
-            <span class="src">MITB for All</span>
-            <span class="ttl">What 6 months of building AI for MINDS taught me about technology's limits</span>
-            <span class="when">Dec 2025</span>
-          </a>
-          <a class="row" href="https://medium.com/@a.gusta.2024/from-ruined-life-to-clarity-how-we-built-mirae-ai-in-7-days-f2551bd27e9f" target="_blank" rel="noopener">
-            <span class="src">Medium</span>
-            <span class="ttl">From ruined life to clarity: how we built Mirae.ai in 7 days</span>
-            <span class="when"></span>
-          </a>
-          <a class="row" href="https://www.campaignasia.com/article/a-force-for-good-three-ways-marketers-can-tap-into-ai-responsibly/07awdd9wit308k5fjmxeq6oyng" target="_blank" rel="noopener">
-            <span class="src">Campaign Asia</span>
-            <span class="ttl">A force for good? Three ways marketers can tap into AI responsibly</span>
-            <span class="when">Dec 2023</span>
-          </a>
-          <a class="row" href="https://www.campaignasia.com/article/the-busy-marketers-guide-to-running-an-nft-campaign/5j165u4pxa95xpy62izd5sfvzj" target="_blank" rel="noopener">
-            <span class="src">Campaign Asia</span>
-            <span class="ttl">The busy marketer's guide to running an NFT campaign</span>
-            <span class="when">Sep 2022</span>
-          </a>
+        <div class="press">
+          <a class="pc glass w4" href="https://masters.smu.edu.sg/programme/master_of_it_in_business/community-stories/designing_empathy_lessons_building_ai_solution" target="_blank" rel="noopener"><img src="assets/img/writing/smu-feature.webp" loading="lazy" alt="SMU feature page with the MINDS project team"><span class="b"><span class="src">SMU MITB feature</span><h3>Designing with empathy: lessons on building an AI solution for disability services</h3><p>SMU's story on my capstone with MINDS.</p><span class="when">2026</span></span></a>
+          <div class="pc glass w2"><img src="assets/img/writing/iassidd-munich.webp" loading="lazy" alt="Slide from the Cura pitch noting the IASSIDD presentation"><span class="b"><span class="src">Conference talk</span><h3>IASSIDD European Congress 2026, Munich</h3><p>Research on AI-assisted activity planning for adults with intellectual and developmental disabilities, with SMU and MINDS.</p><span class="when">Jul 2026</span></span></div>
+          <a class="pc glass w2" href="https://medium.com/mitb-for-all/what-6-months-of-building-ai-for-minds-taught-me-about-technologys-limits-47aa610148fe" target="_blank" rel="noopener"><img src="assets/img/writing/mitb-minds.webp" loading="lazy" alt="The article on Medium"><span class="b"><span class="src">MITB for All</span><h3>What 6 months of building AI for MINDS taught me about technology's limits</h3><span class="when">Dec 2025</span></span></a>
+          <a class="pc glass w2" href="https://medium.com/@a.gusta.2024/from-changi-airport-to-carbonmax-building-a-world-class-sustainability-tool-in-6-days-de2294b11200" target="_blank" rel="noopener"><img src="assets/img/writing/mitb-carbonmax.webp" loading="lazy" alt="CarbonMax mascot from the article"><span class="b"><span class="src">MITB for All</span><h3>From Changi Airport to CarbonMax: building a sustainability tool in six days</h3><span class="when">Jan 2026</span></span></a>
+          <a class="pc glass w2" href="https://medium.com/@a.gusta.2024/from-ruined-life-to-clarity-how-we-built-mirae-ai-in-7-days-f2551bd27e9f" target="_blank" rel="noopener"><img src="assets/img/writing/mitb-mirae.webp" loading="lazy" alt="SMU x SKKU AI Vibe Coding Sprint banner"><span class="b"><span class="src">MITB for All</span><h3>From ruined life to clarity: how we built Mirae.ai in 7 days</h3><span class="when">Jan 2026</span></span></a>
+          <a class="pc glass w3" href="https://www.campaignasia.com/article/a-force-for-good-three-ways-marketers-can-tap-into-ai-responsibly/07awdd9wit308k5fjmxeq6oyng" target="_blank" rel="noopener"><img src="assets/img/writing/campaign-asia-ai.webp" loading="lazy" alt="The article as published in Campaign Asia"><span class="b"><span class="src">Campaign Asia</span><h3>A force for good? Three ways marketers can tap into AI responsibly</h3><span class="when">Dec 2023</span></span></a>
+          <a class="pc glass w3" href="https://www.campaignasia.com/article/the-busy-marketers-guide-to-running-an-nft-campaign/5j165u4pxa95xpy62izd5sfvzj" target="_blank" rel="noopener"><img src="assets/img/writing/campaign-asia-nft.webp" loading="lazy" alt="The article as published in Campaign Asia"><span class="b"><span class="src">Campaign Asia</span><h3>The busy marketer's guide to running an NFT campaign</h3><span class="when">Sep 2022</span></span></a>
         </div>
       </div>
     </section>

@@ -38,6 +38,9 @@ jobs:
         with:
           # Upload entire repository
           path: '.'
+      - name: Wait for the artifact to register
+        # The deploy step can look for the artifact before GitHub lists it ("Found 0 artifact(s)")
+        run: sleep 20
       - name: Deploy to GitHub Pages
         id: deployment
         uses: actions/deploy-pages@v4
